@@ -27,12 +27,28 @@ A collection of hands-on infrastructure labs demonstrating cloud networking, Lin
 ---
 
 ### 3. [Azure Functions (Python) — Timer Trigger Deployment & Troubleshooting](./HandsOn_Projects/Azure_func_App/readme.md)
-- *Core Services:* Azure Functions (Linux Consumption Plan, Python 3.11), Azure Storage Account (`Standard_LRS`, `StorageV2`), CRON Timer Trigger (`*/5 * * * * *`), Azure CLI (`az`), Azure Functions Core Tools (`func` v4), Oryx Remote Build.
-- *What I Built:* Deployed a serverless Python v2 Timer Trigger function (`timerTriggerAppFunc01`) in `eastus2` via Azure CLI and Core Tools, along with a root-cause troubleshooting guide for Windows PowerShell deployment and runtime build issues.
-- *Key Project Learnings:*
+* **Core Services:** Azure Functions (Linux Consumption Plan, Python 3.11), Azure Storage Account (`Standard_LRS`, `StorageV2`), CRON Timer Trigger (`*/5 * * * * *`), Azure CLI (`az`), Azure Functions Core Tools (`func` v4), Oryx Remote Build.
+* **What I Built:** Deployed a serverless Python v2 Timer Trigger function (`timerTriggerAppFunc01`) in `eastus2` via Azure CLI and Core Tools, along with a root-cause troubleshooting guide for Windows PowerShell deployment and runtime build issues.
+* **Key Project Learnings:**
   - *Windows PowerShell CLI Parsing:* Used PowerShell's stop-parsing token (`--%`) when setting `--linux-fx-version "Python|3.11"` so `cmd.exe` does not misinterpret the pipe (`|`) character as a command pipeline operator.
   - *Kudu/SCM Initialization & 503 Recovery:* Resolved `503 (Site Unavailable)` deployment errors after provisioning by verifying Storage Account network access (`defaultAction: "Allow"`), explicitly setting `FUNCTIONS_WORKER_RUNTIME=python` and `linuxFxVersion`, and restarting the app to let the background Kudu/SCM container stabilize.
   - *Runtime Version Alignment via Oryx:* Prevented dependency incompatibilities between local Python `3.15.2` and Azure's supported `3.9–3.13` runtimes by deploying with `--build remote` so Microsoft Oryx compiles `requirements.txt` inside the target Linux Python 3.11 container.
+
+
+---
+
+### 4. [Manage Microsoft Entra ID Identities](./HandsOn_Projects/Manage_Microsoft_Entra_ID_Identities)
+
+
+* **Core Services** :  Microsoft Entra ID, Security Groups, Role-Based Access Control (RBAC), Built-in & Custom Roles, Audit & Sign-in Logs.
+
+* **What I Built** : Configured cloud-native user accounts, department security groups, and scoped RBAC role assignments in Microsoft Entra ID to enforce least-privilege access governance.
+
+* **Key Project Learnings**:
+  - *Identity & Group Lifecycle Management:* Provisioned individual and bulk user identities and organized permissions using Security Groups to eliminate manual per-user role assignments.
+  - *Least-Privilege Access Control:* Applied built-in Entra ID and Azure resource-level RBAC roles to restrict administrative and operational boundaries to authorized scopes.
+  - *Access Validation & Auditing:* Tested permission boundaries via test user sign-ins and verified directory changes through Entra ID Audit and Sign-in Logs.
+
 
 
 ---
